@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>辣辣的財庫</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ff9bb8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="辣辣的財庫">
+<style>
+html,body{margin:0;height:100%;background:#fff8f1;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffa896;color:#fff;font:700 24px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;transition:opacity .4s;z-index:2}
+#splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 8px 24px rgba(120,40,20,.25);margin-bottom:18px;animation:b 1.4s ease-in-out infinite}
+#splash small{font-weight:400;font-size:14px;opacity:.9;margin-top:8px}
+@keyframes b{50%{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-512.png" alt=""><div>辣辣的財庫</div><small>載入中…</small></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbz4Bri83Uk70SZtpJleQDIujr1avhY145PB3UEPcMsSBmsFRy0aDIDjFPVq1k5YYISV/exec" allow="clipboard-write"></iframe>
+<script>
+document.getElementById('app').onload = function(){ var s = document.getElementById('splash'); setTimeout(function(){ s.style.opacity = 0; setTimeout(function(){ s.remove(); }, 450); }, 600); };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
